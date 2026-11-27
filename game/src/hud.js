@@ -56,6 +56,19 @@ export function drawHud(canvas, s, route) {
   c.lineTo(35, 0);
   c.stroke();
   c.restore();
+  c.font = '13px monospace';
+  c.fillStyle = '#ffe2a3';
+  c.fillText(`AIRFRAME  ${'●'.repeat(3 - Math.min(3, s.damage))}${'○'.repeat(Math.min(3, s.damage))}`, 38, h - 132);
+  c.textAlign = 'right';
+  c.fillText('P PAUSE   R RESTART   M SOUND', w - 38, h - 132);
+  c.textAlign = 'left';
+  if (s.stall || s.fuel < 15) {
+    c.textAlign = 'center';
+    c.fillStyle = '#ffb477';
+    c.font = 'bold 22px monospace';
+    c.fillText(s.stall ? 'STALL — LOWER NOSE' : 'LOW FUEL — RETURN TO RUNWAY', w / 2, 135);
+    c.textAlign = 'left';
+  }
   if (s.state !== 'play') {
     c.fillStyle = '#102e38cc';
     c.fillRect(55, 140, 610, 280);

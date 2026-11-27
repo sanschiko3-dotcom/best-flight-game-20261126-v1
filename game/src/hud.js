@@ -3,6 +3,12 @@ export function drawHud(canvas, s, route) {
   const w = canvas.width;
   const h = canvas.height;
   c.clearRect(0, 0, w, h);
+  // A dark upper vignette preserves legibility over pale dawn skies.
+  const shade = c.createLinearGradient(0, 0, 0, 130);
+  shade.addColorStop(0, '#102e3877');
+  shade.addColorStop(1, '#102e3800');
+  c.fillStyle = shade;
+  c.fillRect(0, 0, w, 130);
   c.fillStyle = '#f9e6bb';
   c.shadowColor = '#efa94d';
   c.shadowBlur = 6;

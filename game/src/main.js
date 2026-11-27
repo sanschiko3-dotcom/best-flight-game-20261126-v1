@@ -21,6 +21,12 @@ const audio = createAudio();
 let state = initialFlight();
 const shot = params.get('shot');
 stageShot(state, world.route, shot);
+if (shot === 'storm') {
+  scene.background.set('#706d91');
+  scene.fog.color.set('#938b9e');
+  scene.fog.near = 350;
+  scene.fog.far = 1800;
+}
 const input = createInput(code => {
   audio.unlock();
   if (code === 'Enter') state.state = 'play';

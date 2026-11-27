@@ -22,10 +22,20 @@ let state = initialFlight();
 const shot = params.get('shot');
 stageShot(state, world.route, shot);
 if (shot === 'storm') {
-  scene.background.set('#706d91');
-  scene.fog.color.set('#938b9e');
+  scene.background.set('#492f56');
+  scene.fog.color.set('#76516b');
   scene.fog.near = 350;
-  scene.fog.far = 1800;
+  scene.fog.far = 1500;
+  scene.children.filter(object => object.isHemisphereLight).forEach(light => {
+    light.color.set('#e7a9bd');
+    light.groundColor.set('#292c36');
+    light.intensity = 0.85;
+  });
+  scene.children.filter(object => object.isDirectionalLight).forEach(light => {
+    light.color.set('#ff8d5b');
+    light.intensity = 1.5;
+    light.position.set(-500, 90, -900);
+  });
 }
 const input = createInput(code => {
   audio.unlock();
